@@ -50,6 +50,16 @@ public class MovieRepository {
         }
     }
 
+    public void add(int index, Movie movie) {
+        if (movie != null) {
+            if (index >= 0 && index <= movies.size()) {
+                movies.add(index, movie);
+            } else {
+                movies.add(movie);
+            }
+        }
+    }
+
     public boolean remove(long id) {
         Movie toRemove = getById(id);
         if (toRemove != null) {

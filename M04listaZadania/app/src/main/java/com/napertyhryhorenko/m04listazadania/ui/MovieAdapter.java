@@ -1,5 +1,6 @@
 package com.napertyhryhorenko.m04listazadania.ui;
 
+import android.graphics.Color;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -19,7 +20,7 @@ public class MovieAdapter extends RecyclerView.Adapter<MovieAdapter.MovieViewHol
 
     public interface OnMovieClickListener {
         void onMovieClick(Movie movie);
-        void onMovieLongClick(Movie movie);
+        void onMovieLongClick(Movie movie, int position);
     }
 
     private final List<Movie> movies = new ArrayList<>();
@@ -37,6 +38,20 @@ public class MovieAdapter extends RecyclerView.Adapter<MovieAdapter.MovieViewHol
             movies.addAll(newMovies);
         }
         notifyDataSetChanged();
+    }
+
+    public void removeAt(int position) {
+        if (position >= 0 && position < movies.size()) {
+            movies.remove(position);
+            notifyItemRemoved(position);
+        }
+    }
+
+    public void insertAt(int position, Movie movie) {
+        if (movie != null && position >= 0 && position <= movies.size()) {
+            movies.add(position, movie);
+            notifyItemInserted(position);
+        }
     }
 
     @NonNull
@@ -78,15 +93,23 @@ public class MovieAdapter extends RecyclerView.Adapter<MovieAdapter.MovieViewHol
             textTitle.setText(movie.getTitle());
             textDirector.setText(movie.getDirector() + " (" + movie.getReleaseYear() + ")");
             textRating.setText("Ocena: " + movie.getRating() + "/10");
+
             if (!movie.isWatched()) {
-                itemView.setBackgroundColor(android.graphics.Color.parseColor("#FFCDD2")); // jasnoczerwony
+                itemView.setBackgroundColor(Color.parseColor("#FFCDD2"));
+            } else {
+                itemView.setBackgroundColor(Color.TRANSPARENT);
             }
+
             itemView.setOnClickListener(v -> {
-                if (listener != null) listener.onMovieClick(movie);
-            });
-            itemView.setOnLongClickListener(v -> {
                 if (listener != null) {
-                    listener.onMovieLongClick(movie);
+                    listener.onMovieClick(movie);
+                }
+            });
+
+            itemView.setOnLongClickListener(v -> {
+                int pos = getAdapterPosition();
+                if (listener != null && pos != RecyclerView.NO_POSITION) {
+                    listener.onMovieLongClick(movie, pos);
                     return true;
                 }
                 return false;
