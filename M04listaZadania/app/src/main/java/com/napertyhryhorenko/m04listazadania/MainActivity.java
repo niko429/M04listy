@@ -1,5 +1,6 @@
 package com.napertyhryhorenko.m04listazadania;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Toast;
 
@@ -16,6 +17,9 @@ import com.napertyhryhorenko.m04listazadania.ui.MovieAdapter;
 
 public class MainActivity extends AppCompatActivity implements MovieAdapter.OnMovieClickListener {
 
+    private MovieRepository repository;
+    private MovieAdapter adapter;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -27,8 +31,8 @@ public class MainActivity extends AppCompatActivity implements MovieAdapter.OnMo
             return insets;
         });
 
-        MovieRepository repository = MovieRepository.getInstance();
-        MovieAdapter adapter = new MovieAdapter(this);
+        repository = MovieRepository.getInstance();
+        adapter = new MovieAdapter(this);
 
         RecyclerView recycler = findViewById(R.id.recycler_movies);
         recycler.setAdapter(adapter);
@@ -37,7 +41,13 @@ public class MainActivity extends AppCompatActivity implements MovieAdapter.OnMo
 
     @Override
     public void onMovieClick(Movie movie) {
-        Toast.makeText(this, "Kliknięto: " + movie.getTitle(), Toast.LENGTH_SHORT).show();
+        // CELOWY TEST ZADANIA 6: usunięcie rekordu z repozytorium przed otwarciem szczegółów
+        // (Po przetestowaniu zakomentuj lub usuń poniższą linijkę, aby kliknięcie normalnie otwierało ekran!)
+        repository.remove(movie.getId());
+
+        Intent intent = new Intent(this, DetailActivity.class);
+        intent.putExtra(DetailActivity.EXTRA_MOVIE_ID, movie.getId());
+        startActivity(intent);
     }
 
     @Override
