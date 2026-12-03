@@ -31,6 +31,10 @@ public class MovieRepository {
         return instance;
     }
 
+    public long generateNextId() {
+        return nextId++;
+    }
+
     public List<Movie> getAll() {
         return new ArrayList<>(movies);
     }

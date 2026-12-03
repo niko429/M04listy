@@ -40,6 +40,13 @@ public class MovieAdapter extends RecyclerView.Adapter<MovieAdapter.MovieViewHol
         notifyDataSetChanged();
     }
 
+    public void addMovie(Movie movie) {
+        if (movie != null) {
+            movies.add(0, movie);
+            notifyItemInserted(0);
+        }
+    }
+
     public void removeAt(int position) {
         if (position >= 0 && position < movies.size()) {
             movies.remove(position);
