@@ -14,10 +14,10 @@ public class Movie implements Serializable {
 
     public Movie(long id, String title, String director, int releaseYear, double rating, boolean watched) {
         this.id = id;
-        this.title = title;
+        setTitle(title);
         this.director = director;
         this.releaseYear = releaseYear;
-        this.rating = rating;
+        setRating(rating);
         this.watched = watched;
     }
 
@@ -34,6 +34,9 @@ public class Movie implements Serializable {
     }
 
     public void setTitle(String title) {
+        if (title == null || title.trim().isEmpty()) {
+            throw new IllegalArgumentException("Tytuł filmu nie może być pusty!");
+        }
         this.title = title;
     }
 
@@ -58,6 +61,9 @@ public class Movie implements Serializable {
     }
 
     public void setRating(double rating) {
+        if (rating <= 0) {
+            throw new IllegalArgumentException("Ocena musi być większa od 0!");
+        }
         this.rating = rating;
     }
 
