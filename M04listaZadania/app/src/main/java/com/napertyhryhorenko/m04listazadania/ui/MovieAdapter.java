@@ -78,7 +78,9 @@ public class MovieAdapter extends RecyclerView.Adapter<MovieAdapter.MovieViewHol
             textTitle.setText(movie.getTitle());
             textDirector.setText(movie.getDirector() + " (" + movie.getReleaseYear() + ")");
             textRating.setText("Ocena: " + movie.getRating() + "/10");
-
+            if (!movie.isWatched()) {
+                itemView.setBackgroundColor(android.graphics.Color.parseColor("#FFCDD2")); // jasnoczerwony
+            }
             itemView.setOnClickListener(v -> {
                 if (listener != null) listener.onMovieClick(movie);
             });
