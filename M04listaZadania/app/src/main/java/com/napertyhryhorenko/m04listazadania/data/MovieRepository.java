@@ -18,6 +18,10 @@ public class MovieRepository {
         add(new Movie(nextId++, "Matrix", "Lana Wachowski", 1999, 8.7, true));
         add(new Movie(nextId++, "Diuna", "Denis Villeneuve", 2021, 8.0, false));
         add(new Movie(nextId++, "Blade Runner 2049", "Denis Villeneuve", 2017, 8.0, false));
+
+        for (int i = 6; i <= 100; i++) {
+            add(new Movie(nextId++, "Film testowy #" + i, "Reżyser #" + i, 2000 + (i % 25), 5.0 + (i % 5), i % 2 == 0));
+        }
     }
 
     public static synchronized MovieRepository getInstance() {

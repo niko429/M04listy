@@ -1,7 +1,6 @@
 package com.napertyhryhorenko.m04listazadania;
 
 import android.os.Bundle;
-import android.util.Log;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -9,11 +8,13 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.napertyhryhorenko.m04listazadania.data.MovieRepository;
 import com.napertyhryhorenko.m04listazadania.model.Movie;
+import com.napertyhryhorenko.m04listazadania.ui.MovieAdapter;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity implements MovieAdapter.OnMovieClickListener {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,33 +27,21 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        Movie testMovie = new Movie(99, "Incepcja", "Christopher Nolan", 2010, 8.8, true);
-        try {
-            testMovie.setRating(0);
-        } catch (IllegalArgumentException e) {
-            Log.e("WALIDACJA", "Złapano błąd oceny: " + e.getMessage());
-            Toast.makeText(this, e.getMessage(), Toast.LENGTH_SHORT).show();
-        }
+        MovieRepository repository = MovieRepository.getInstance();
+        MovieAdapter adapter = new MovieAdapter(this);
 
-        try {
-            testMovie.setTitle("");
-        } catch (IllegalArgumentException e) {
-            Log.e("WALIDACJA", "Złapano błąd tytułu: " + e.getMessage());
-            Toast.makeText(this, e.getMessage(), Toast.LENGTH_SHORT).show();
-        }
+        RecyclerView recycler = findViewById(R.id.recycler_movies);
+        recycler.setAdapter(adapter);
+        adapter.setMovies(repository.getAll());
+    }
 
-        MovieRepository repo = MovieRepository.getInstance();
+    @Override
+    public void onMovieClick(Movie movie) {
+        Toast.makeText(this, "Kliknięto: " + movie.getTitle(), Toast.LENGTH_SHORT).show();
+    }
 
-        Log.d("REPO_TEST", "1. Początkowa lista (" + repo.getAll().size() + "): " + repo.getAll());
-        Log.d("REPO_TEST", "2. Film o ID=2: " + repo.getById(2));
-        Movie newMovie = new Movie(6, "Oppenheimer", "Christopher Nolan", 2023, 8.4, false);
-        repo.add(newMovie);
-        Log.d("REPO_TEST", "3. Po dodaniu (rozmiar=" + repo.getAll().size() + "): " + repo.getById(6));
-        Movie updatedMovie = new Movie(6, "Oppenheimer (Edycja Specjalna)", "Christopher Nolan", 2023, 9.0, true);
-        repo.update(updatedMovie);
-        Log.d("REPO_TEST", "4. Po aktualizacji ID=6: " + repo.getById(6));
-        Log.d("REPO_TEST", "5. Wyszukiwanie 'in': " + repo.search("in"));
-        repo.remove(1);
-        Log.d("REPO_TEST", "6. Po usunięciu ID=1 (rozmiar=" + repo.getAll().size() + "): " + repo.getAll());
+    @Override
+    public void onMovieLongClick(Movie movie) {
+        Toast.makeText(this, "Przytrzymano: " + movie.getTitle(), Toast.LENGTH_SHORT).show();
     }
 }
